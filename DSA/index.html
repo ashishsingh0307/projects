@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insertion Sort Visualizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      height: 100vh;
+    }
+
+    h1 {
+      margin: 1rem;
+    }
+
+    #controls {
+      margin: 1rem;
+    }
+
+    button, select, input[type=range] {
+      margin: 0.25rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #array-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: 300px;
+      width: 90%;
+      margin: 1rem;
+      position: relative;
+    }
+
+    .bar {
+      background: #4ea1f3;
+      margin: 0 2px;
+      width: 20px;
+      border-radius: 4px;
+      transition: transform 0.4s ease, background 0.3s ease;
+    }
+
+    .bar.compare {
+      background: #f39c12;
+    }
+
+    .bar.key {
+      background: #e74c3c;
+    }
+
+    .bar.sorted {
+      background: #2ecc71;
+    }
+
+    #pseudocode {
+      background: #222;
+      padding: 1rem;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 600px;
+      margin: 1rem;
+      white-space: pre;
+      font-family: monospace;
+      overflow-x: auto;
+    }
+
+    .highlight {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+  <h1>Insertion Sort Visualizer</h1>
+
+  <div id="controls">
+    <button onclick="generateArray()">Generate Array</button>
+    <button onclick="playSort()">Play</button>
+    <button onclick="pauseSort()">Pause</button>
+    <button onclick="stepSort()">Step</button>
+    <label>Speed <input type="range" id="speed" min="50" max="1000" value="300"></label>
+    <select id="lang" onchange="renderPseudocode()">
+      <option value="js">JavaScript</option>
+      <option value="py">Python</option>
+      <option value="cpp">C++</option>
+      <option value="java">Java</option>
+    </select>
+  </div>
+
+  <div id="array-container"></div>
+
+  <div id="pseudocode"></div>
+
+  <script>
+    let arr = [];
+    let sorting = false;
+    let paused = false;
+    let steps = [];
+    let stepIndex = 0;
+
+    function generateArray(size = 20) {
+      arr = Array.from({ length: size }, () => Math.floor(Math.random() * 100) + 10);
+      renderArray();
+      steps = [];
+      stepIndex = 0;
+      generateSteps();
+    }
+
+    function renderArray(highlight = {}) {
+      const container = document.getElementById("array-container");
+      container.innerHTML = "";
+      arr.forEach((val, idx) => {
+        const bar = document.createElement("div");
+        bar.classList.add("bar");
+        bar.style.height = val * 2 + "px";
+        if (highlight.key === idx) bar.classList.add("key");
+        if (highlight.compare === idx) bar.classList.add("compare");
+        if (highlight.sorted && idx <= highlight.sorted) bar.classList.add("sorted");
+        container.appendChild(bar);
+      });
+    }
+
+    async function insertionSort() {
+  const bars = document.querySelectorAll(".bar");
+  const n = bars.length;
+  const barWidth = bars[0].offsetWidth + 4; // width + margin
+  const speed = 400; // ms per animation step
+
+  for (let i = 1; i < n; i++) {
+    let keyBar = bars[i];
+    let keyHeight = keyBar.style.height;
+    let j = i - 1;
+
+    // Lift the key bar
+    keyBar.style.transition = `transform ${speed}ms`;
+    keyBar.style.backgroundColor = "orange";
+    keyBar.style.transform = `translateY(-40px)`;
+    await sleep(speed);
+
+    // Shift larger elements to the right
+    while (j >= 0 && parseInt(bars[j].style.height) > parseInt(keyHeight)) {
+      bars[j].style.transition = `transform ${speed}ms`;
+      let currentShift = parseInt(bars[j].getAttribute("data-shift") || 0) + barWidth;
+      bars[j].style.transform = `translateX(${currentShift}px)`;
+      bars[j].setAttribute("data-shift", currentShift);
+      j--;
+      await sleep(speed);
+    }
+
+    // Drop key into the right place
+    let insertPos = (j + 1) * barWidth;
+    keyBar.style.transition = `transform ${speed}ms`;
+    keyBar.style.transform = `translate(${insertPos}px, 0px)`;
+    await sleep(speed);
+
+    // Reset color
+    keyBar.style.backgroundColor = "green";
+  }
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+
+    function generateSteps() {
+      let a = [...arr];
+      for (let i = 1; i < a.length; i++) {
+        let key = a[i];
+        let j = i - 1;
+        steps.push({ type: "highlight", i, j, keyIndex: i });
+        while (j >= 0 && a[j] > key) {
+          steps.push({ type: "compare", j, j1: j + 1 });
+          a[j + 1] = a[j];
+          steps.push({ type: "shift", from: j, to: j + 1, snapshot: [...a] });
+          j--;
+        }
+        a[j + 1] = key;
+        steps.push({ type: "insert", index: j + 1, key, snapshot: [...a], sorted: i });
+      }
+    }
+
+    async function playSort() {
+      sorting = true;
+      paused = false;
+      while (sorting && stepIndex < steps.length) {
+        if (paused) return;
+        doStep();
+        await sleep(document.getElementById("speed").value);
+      }
+    }
+
+    function pauseSort() {
+      paused = true;
+    }
+
+    function stepSort() {
+      if (stepIndex < steps.length) {
+        doStep();
+      }
+    }
+
+    function doStep() {
+      const step = steps[stepIndex];
+      if (!step) return;
+      if (step.type === "highlight") {
+        renderArray({ key: step.keyIndex, sorted: step.i - 1 });
+        highlightCode(1);
+      }
+      if (step.type === "compare") {
+        renderArray({ compare: step.j, key: step.j1 });
+        highlightCode(3);
+      }
+      if (step.type === "shift") {
+        arr = [...step.snapshot];
+        renderArray({ key: step.to, sorted: step.to });
+        highlightCode(4);
+      }
+      if (step.type === "insert") {
+        arr = [...step.snapshot];
+        renderArray({ key: step.index, sorted: step.sorted });
+        highlightCode(5);
+      }
+      stepIndex++;
+    }
+
+    function renderPseudocode() {
+      const lang = document.getElementById("lang").value;
+      let code = "";
+      if (lang === "js") {
+        code = `for (let i = 1; i < arr.length; i++) {
+    let key = arr[i];
+    let j = i - 1;
+    while (j >= 0 && arr[j] > key) {
+        arr[j+1] = arr[j];
+        j--;
+    }
+    arr[j+1] = key;
+}`;
+      } else if (lang === "py") {
+        code = `for i in range(1, len(arr)):
+    key = arr[i]
+    j = i - 1
+    while j >= 0 and arr[j] > key:
+        arr[j+1] = arr[j]
+        j -= 1
+    arr[j+1] = key`;
+      } else if (lang === "cpp") {
+        code = `for (int i = 1; i < arr.size(); i++) {
+    int key = arr[i];
+    int j = i - 1;
+    while (j >= 0 && arr[j] > key) {
+        arr[j+1] = arr[j];
+        j--;
+    }
+    arr[j+1] = key;
+}`;
+      } else if (lang === "java") {
+        code = `for (int i = 1; i < arr.length; i++) {
+    int key = arr[i];
+    int j = i - 1;
+    while (j >= 0 && arr[j] > key) {
+        arr[j+1] = arr[j];
+        j--;
+    }
+    arr[j+1] = key;
+}`;
+      }
+      document.getElementById("pseudocode").textContent = code;
+    }
+
+    function highlightCode(line) {
+      // For future: highlight actual line mapping
+    }
+
+    generateArray();
+    renderPseudocode();
+  </script>
+</body>
+</html>

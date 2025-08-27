@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Arts in India</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    </head>
+
+    <body>
+        <header>
+            <div class="navbar">
+                <div class="container">
+                    <div class="logo">Arts in India</div>
+                    <ul class="nav-links">
+                        <li><a href="#intro">Introduction</a></li>
+                        <li><a href="#visual-arts">Visual Arts</a></li>
+                        <li><a href="#performing-arts">Performing Arts</a></li>
+                        <li><a href="#craftsmanship">Craftsmanship</a></li>
+                        <li><a href="#architecture">Architecture</a></li>
+                        <li><a href="#literature">Literature</a></li>
+                        <li><a href="#modern-art">Modern Art</a></li>
+                        <li><a href="#quiz">Quiz</a></li>
+                        <li><a href="#featured-artist">Featured Artist</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Modern Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-overlay">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Celebrating Indian Arts</h1>
+                        <p>Immerse yourself in the colors, sounds, and stories of India's rich artistic heritage.</p>
+                        <a href="#intro" class="btn-primary">Explore Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="intro" class="intro-section animate">
+            <div class="container">
+                <h2>Introduction</h2>
+                <p>India's art is as diverse as its culture, spanning from ancient times to the present. It includes
+                    visual arts, performing arts, and craftsmanship, each reflecting the rich heritage and creativity of
+                    the Indian people.</p>
+                <p>From the caves of Ajanta and Ellora to the modern canvases of contemporary painters, Indian art is a
+                    journey through history, culture, and imagination.</p>
+            </div>
+        </section>
+
+        <section id="visual-arts" class="visual-arts-section animate">
+            <div class="container">
+                <h2>Visual Arts</h2>
+                <p>Indian visual arts are known for their vivid use of color, intricate patterns, and deep symbolism.
+                    Here are some of the most celebrated forms:</p>
+                <!-- Card-Based Layout for Visual Arts -->
+                <div class="card-container">
+                    <div class="card">
+                        <img src="https://c9admin.cottage9.com/uploads/2611/exploring-the-elegance-of-eadha-krishna-in-madhubani-paintings.jpg"
+                            alt="Madhubani Painting">
+                        <div class="card-content">
+                            <h3>Madhubani Painting</h3>
+                            <p>Originating from Bihar, Madhubani paintings are known for their eye-catching geometrical
+                                patterns.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://m.media-amazon.com/images/I/91n0ZcjPHyL._AC_UF1000,1000_QL80_.jpg"
+                            alt="Warli Art">
+                        <div class="card-content">
+                            <h3>Warli Art</h3>
+                            <p>Warli art from Maharashtra uses simple forms like circles, triangles, and lines to depict
+                                scenes of daily life.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://ritzyfinearts.com/wp-content/uploads/2022/07/Radha-Krishna.jpg"
+                            alt="Tanjore Painting">
+                        <div class="card-content">
+                            <h3>Tanjore Painting</h3>
+                            <p>From Tamil Nadu, Tanjore paintings are known for their surface richness, vivid colors,
+                                and compact composition.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://www.tallengestore.com/cdn/shop/products/Indian_Art_-_Rajput_Painting_cdc3390d-bb6e-499f-8d4f-ed5207cd8352.jpg?v=1568994268"
+                            alt="Rajput Painting">
+                        <div class="card-content">
+                            <h3>Rajput Painting</h3>
+                            <p>Rajput paintings depict epic tales of love and valor, set against the backdrop of
+                                Rajasthan's rich history.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="performing-arts" class="performing-arts-section animate">
+            <div class="container">
+                <h2>Performing Arts</h2>
+                <p>The performing arts in India are a blend of ancient traditions and modern interpretations. Here's a
+                    glimpse of some of the most iconic forms:</p>
+                <div class="timeline">
+                    <div class="event">
+                        <h3>Bharatanatyam</h3>
+                        <p>Originating in Tamil Nadu, Bharatanatyam is one of the oldest classical dance forms in India.
+                        </p>
+                        <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/JWhA3ldZcyY?si=A9WZ2qvE1T_CrGp3"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="event">
+                        <h3>Kathak</h3>
+                        <p>Kathak, from Northern India, is known for its intricate footwork and expressive storytelling.
+                        </p>
+                        <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/UBYqv21c0Yk?si=6fn6DTGt5YR3DAS4"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="event">
+                        <h3>Kathakali</h3>
+                        <p>Kathakali is a major form of classical Indian dance, notable for the attractive make-up of
+                            characters.</p>
+                        <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/nwiLwsgicno?si=u585gVMQIrKMMPDf"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="craftsmanship" class="craftsmanship-section animate">
+            <div class="container">
+                <h2>Craftsmanship</h2>
+                <p>India's craftsmanship is world-renowned for its attention to detail, vibrant colors, and cultural
+                    significance. Explore the crafts from different regions of India using the interactive map below:
+                </p>
+                <div id="map"></div>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture" class="container animate">
+            <h2>Architecture</h2>
+            <div class="card-container">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1200px-Taj_Mahal_%28Edited%29.jpeg"
+                        alt="Taj Mahal">
+                    <div class="card-content">
+                        <h3>Taj Mahal</h3>
+                        <p>The Taj Mahal in Agra is one of the most iconic examples of Mughal architecture, known for
+                            its stunning symmetry and intricate marble work.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/201704/647_042717101905.jpg"
+                        alt="Qutub Minar">
+                    <div class="card-content">
+                        <h3>Qutub Minar</h3>
+                        <p>Qutub Minar in Delhi is a UNESCO World Heritage Site, standing as a remarkable example of
+                            Indo-Islamic architecture.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://static.vecteezy.com/system/resources/previews/032/475/205/large_2x/hawa-mahal-the-temple-of-the-winds-jaipur-rajasthan-india-hawa-mahal-palace-palace-of-the-winds-in-jaipur-rajasthan-ai-generated-free-photo.jpg"
+                        alt="Hawa Mahal">
+                    <div class="card-content">
+                        <h3>Hawa Mahal</h3>
+                        <p>Located in Jaipur, Hawa Mahal is known as the "Palace of Winds," a five-story structure that
+                            reflects the grandeur of Rajput architecture.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Literature Section -->
+        <section id="literature" class="container animate">
+            <h2>Literature</h2>
+            <p>India has a rich literary tradition, ranging from ancient epics like the Mahabharata and Ramayana to
+                contemporary literature that addresses the complexities of modern life.</p>
+            <ul>
+                <li><b>Mahabharata:</b> An epic narrative of the Kurukshetra War and the fates of the Kaurava and
+                    Pandava princes.</li>
+                <li><b>Ramayana:</b> A legendary story of Prince Rama's journey to rescue his wife Sita from the demon
+                    king Ravana.</li>
+                <li><b>Rabindranath Tagore:</b> A Nobel laureate, Tagore was a polymath who reshaped Bengali literature
+                    and music.</li>
+                <li><b>R.K. Narayan:</b> Known for his works set in the fictional South Indian town of Malgudi.</li>
+            </ul>
+        </section>
+
+        <!-- Modern Art Section -->
+        <section id="modern-art" class="container animate">
+            <h2>Modern Art</h2>
+            <p>Modern Indian art has evolved over the years, blending traditional styles with contemporary themes.
+                Artists like M.F. Husain and Tyeb Mehta have left an indelible mark on the art world.</p>
+            <div class="carousel">
+                <div class="carousel-item">
+                    <img src="https://artiana.com/images/Lots/131326868941318000.jpg"
+                        alt="M.F. Husain's Horse" style="width: 100%;">
+                    <p>M.F. Husain's Horse</p>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://artlogic-res.cloudinary.com/w_1200,c_limit,f_auto,fl_lossy,q_auto/artlogicstorage/vadehraart/images/view/2fc2862d6adf38203baea619162f424ej/vadehraartgallery-tyeb-mehta-mahisasura-2001.jpg"
+                        alt="Tyeb Mehta's Painting" style="width: 100%;">
+                    <p>Tyeb Mehta's Painting</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="container animate">
+            <h2>Quiz: Test Your Knowledge of Indian Arts</h2>
+            <div class="quiz-container">
+                <p>What is the origin of Kathak dance?</p>
+                <button onclick="checkAnswer('correct')">Northern India</button>
+                <button onclick="checkAnswer('wrong')">Southern India</button>
+                <button onclick="checkAnswer('wrong')">Western India</button>
+                <button onclick="checkAnswer('wrong')">Eastern India</button>
+                <div id="quiz-feedback"></div>
+            </div>
+        </section>
+
+        <section id="featured-artist" class="featured-artist-section animate">
+            <div class="container">
+                <h2>Featured Artist: Raja Ravi Varma</h2>
+                <article>
+                    <h3>Raja Ravi Varma</h3>
+                    <p>Raja Ravi Varma was a celebrated Indian painter and artist, known for his depiction of scenes
+                        from the epics of Mahabharata and Ramayana. He is considered one of the greatest painters in the
+                        history of Indian art, with a unique style that blends Indian traditions with European
+                        techniques.</p>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Raja_Ravi_Varma%2C_Maharashtrian_Lady.jpg"
+                        alt="Raja Ravi Varma">
+                </article>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 Arts in India | Celebrating Indian Heritage</p>
+            </div>
+        </footer>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollToPlugin.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+
+</html>
